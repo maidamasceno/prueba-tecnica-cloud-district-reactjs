@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaFacebook, FaTwitter, FaGoogle } from 'react-icons/fa';
+import { FaFacebook, FaXTwitter, FaGoogle } from 'react-icons/fa6';
 import {
   FacebookAuthProvider,
   GoogleAuthProvider,
@@ -64,7 +64,7 @@ const SignIn: React.FC = () => {
               handleProviderSignIn(new TwitterAuthProvider());
             }}
           >
-            <FaTwitter size={22} color="#fff" />
+            <FaXTwitter size={22} color="#fff" />
             Twitter
           </Button>
           <Button
