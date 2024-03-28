@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa6';
 
 import { Container, Content, PrevAndNextPage, PageItem } from './styles';
@@ -14,19 +14,22 @@ const Pagination: React.FC<IPaginationProps> = ({
   currentPage,
   setCurrentPage,
 }: IPaginationProps) => {
-  const pageNumbers = Array.from(Array(totalPages).keys(), value => value + 1);
+  const pageNumbers = useMemo(
+    () => Array.from(Array(totalPages).keys(), value => value + 1),
+    [totalPages],
+  );
 
-  const handleGoToPrevPage = (): void => {
+  const handleGoToPrevPage = useCallback((): void => {
     if (currentPage !== 1) {
       setCurrentPage(currentPage - 1);
     }
-  };
+  }, [currentPage, setCurrentPage]);
 
-  const handleGoToNextPage = (): void => {
+  const handleGoToNextPage = useCallback((): void => {
     if (currentPage !== totalPages) {
       setCurrentPage(currentPage + 1);
     }
-  };
+  }, [currentPage, setCurrentPage, totalPages]);
 
   return (
     <Container>
