@@ -25,7 +25,7 @@ export const Content = styled.div`
   justify-content: center;
 
   background-color: #14072b;
-  padding: 0px 6%;
+  padding: 0 6%;
 
   @media (max-width: 920px) {
     bottom: 0;
@@ -33,11 +33,11 @@ export const Content = styled.div`
     height: 70%;
     width: 100%;
 
-    padding: 0px 20%;
+    padding: 0 20%;
   }
 
   @media (max-width: 650px) {
-    padding: 0px 8%;
+    padding: 0 8%;
   }
 `;
 
