@@ -41,6 +41,7 @@ export const Container = styled.button<IContainerProps>`
       font-weight: 500;
 
       &:hover {
+        opacity: 1;
         border-color: ${({ theme }) => theme.colors.primary};
       }
     `}
