@@ -2,6 +2,7 @@ import styled, { css } from 'styled-components';
 
 interface IContainerProps {
   $color: string;
+  $textColor: string;
   $secondary: boolean;
 }
 
@@ -15,7 +16,7 @@ export const Container = styled.button<IContainerProps>`
 
   border: 0;
   border-radius: 6px;
-  color: ${({ theme }) => theme.colors.white};
+  color: ${props => props.$textColor};
   background: ${props => props.$color};
 
   transition: background-color 0.2s;
