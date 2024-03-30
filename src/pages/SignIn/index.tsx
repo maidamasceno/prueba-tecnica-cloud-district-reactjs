@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FaFacebook, FaXTwitter, FaGoogle } from 'react-icons/fa6';
 import {
   FacebookAuthProvider,
@@ -9,18 +10,17 @@ import {
 } from 'firebase/auth';
 
 import { auth } from '../../services/firebase';
-import Button from '../../components/Button/indext';
+import Title from '../../components/Title';
+import Button from '../../components/Button';
 
-import {
-  Container,
-  Content,
-  ContentTitle,
-  Title,
-  ContentButtons,
-} from './styles';
+import { Container, Content, ContentTitle, ContentButtons } from './styles';
+import theme from '../../styles/theme';
+
+import logoImg from '../../assets/logo.svg';
 
 const SignIn: React.FC = () => {
   const [user, setUser] = useState<User>({} as User);
+  const navigate = useNavigate();
 
   const handleProviderSignIn = (
     provider: FacebookAuthProvider | TwitterAuthProvider | GoogleAuthProvider,
@@ -28,6 +28,7 @@ const SignIn: React.FC = () => {
     signInWithPopup(auth, provider)
       .then(result => {
         setUser(result.user);
+        navigate('/');
       })
       .catch(error => {
         console.log(error);
@@ -38,42 +39,39 @@ const SignIn: React.FC = () => {
     <Container>
       <Content>
         <ContentTitle>
-          <img
-            src="https://clouddistrict.com/hubfs/raw_assets/public/themes/kumo-ku/assets/images/icons/logocdwh.svg"
-            alt="Cloud District"
-            width={120}
-          />
-          <Title>
-            Sign<span>In</span>
-          </Title>
+          <img src={logoImg} alt="Cloud District" width={120} />
+          <Title title="SignIn" color={theme.colors.white} />
         </ContentTitle>
 
         <ContentButtons>
           <Button
-            color="#3b5999"
+            icon={FaFacebook}
+            sizeIcon={24}
+            color={theme.colors.facebook}
             onClick={() => {
               handleProviderSignIn(new FacebookAuthProvider());
             }}
           >
-            <FaFacebook size={22} color="#fff" />
-            Facebook
+            Facebook con error
           </Button>
           <Button
-            color="#5aa5eb"
+            icon={FaXTwitter}
+            sizeIcon={24}
+            color={theme.colors.twitter}
             onClick={() => {
               handleProviderSignIn(new TwitterAuthProvider());
             }}
           >
-            <FaXTwitter size={22} color="#fff" />
             Twitter
           </Button>
           <Button
-            color="#dc4b38"
+            icon={FaGoogle}
+            sizeIcon={24}
+            color={theme.colors.google}
             onClick={() => {
               handleProviderSignIn(new GoogleAuthProvider());
             }}
           >
-            <FaGoogle size={22} color="#fff" />
             Google
           </Button>
         </ContentButtons>

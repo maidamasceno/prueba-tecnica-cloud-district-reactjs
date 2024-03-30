@@ -24,7 +24,7 @@ export const Content = styled.div`
   flex-direction: column;
   justify-content: center;
 
-  background-color: #14072b;
+  background: ${({ theme }) => theme.colors.secondary};
   padding: 0 6%;
 
   @media (max-width: 920px) {
@@ -46,15 +46,6 @@ export const ContentTitle = styled.div`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 120px;
-`;
-
-export const Title = styled.h1`
-  font-size: 24px;
-  color: #fff;
-
-  span {
-    text-decoration: underline #affc41;
-  }
 `;
 
 export const ContentButtons = styled.div`
