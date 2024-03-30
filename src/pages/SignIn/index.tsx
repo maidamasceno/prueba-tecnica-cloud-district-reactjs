@@ -13,7 +13,7 @@ import { auth } from '../../services/firebase';
 import Title from '../../components/Title';
 import Button from '../../components/Button';
 
-import { Container, Content, ContentTitle, ContentButtons } from './styles';
+import { Container, Content, ContentHeader, ContentButtons } from './styles';
 import theme from '../../styles/theme';
 
 import logoImg from '../../assets/logo.svg';
@@ -38,10 +38,10 @@ const SignIn: React.FC = () => {
   return (
     <Container>
       <Content>
-        <ContentTitle>
+        <ContentHeader>
           <img src={logoImg} alt="Cloud District" width={120} />
           <Title title="SignIn" color={theme.colors.white} />
-        </ContentTitle>
+        </ContentHeader>
 
         <ContentButtons>
           <Button

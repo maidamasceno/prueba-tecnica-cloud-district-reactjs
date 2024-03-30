@@ -41,7 +41,7 @@ export const Content = styled.div`
   }
 `;
 
-export const ContentTitle = styled.div`
+export const ContentHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
