@@ -1,7 +1,11 @@
 import React from 'react';
-import { FaCircleUser } from 'react-icons/fa6';
 
-import { Container, Content, Logo, User, UserData, UserImg } from './styles';
+import UserImg from '../UserImg';
+
+import { Container, Content, Logo, User, UserData } from './styles';
+import theme from '../../styles/theme';
+
+import logoImg from '../../assets/logo.svg';
 
 const Header: React.FC = () => {
   const user = {
@@ -14,11 +18,7 @@ const Header: React.FC = () => {
     <Container>
       <Content>
         <Logo>
-          <img
-            src="https://clouddistrict.com/hubfs/raw_assets/public/themes/kumo-ku/assets/images/icons/logocdwh.svg"
-            alt="Cloud District"
-            width={120}
-          />
+          <img src={logoImg} alt="Cloud District" width={120} />
         </Logo>
 
         <User>
@@ -27,13 +27,12 @@ const Header: React.FC = () => {
             <small>{user.email}</small>
           </UserData>
 
-          <UserImg>
-            {user.photoURL ? (
-              <img src={user.photoURL} alt="Foto del usuario" />
-            ) : (
-              <FaCircleUser size={60} color="#fff" />
-            )}
-          </UserImg>
+          <UserImg
+            avatarUrl={user.photoURL}
+            size={60}
+            sizeMobile={48}
+            color={theme.colors.white}
+          />
         </User>
       </Content>
     </Container>

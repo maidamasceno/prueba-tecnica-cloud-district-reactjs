@@ -12,7 +12,7 @@ export const Container = styled.div`
   align-items: center;
   justify-content: center;
 
-  background-color: #14072b;
+  background: ${({ theme }) => theme.colors.secondary};
 `;
 
 export const Content = styled.div`
@@ -50,26 +50,9 @@ export const UserData = styled.div`
   align-items: flex-end;
 
   margin-right: 18px;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
 
   @media (max-width: 550px) {
     margin-right: 12px;
-  }
-`;
-
-export const UserImg = styled.div`
-  img {
-    width: 60px;
-    border-radius: 100%;
-  }
-
-  @media (max-width: 550px) {
-    img {
-      width: 48px;
-    }
-
-    svg {
-      width: 48px;
-    }
   }
 `;
