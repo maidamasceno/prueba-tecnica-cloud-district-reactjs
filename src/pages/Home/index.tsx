@@ -57,7 +57,7 @@ const Home: React.FC = () => {
     <ContainerPage>
       <Content>
         <ContentHeader>
-          <Title title="Listado de usuarios Reqres" />
+          <Title title="Usuarios Reqres" />
 
           <Button icon={FaPlus} onClick={handleOpenCreateUserModal} secondary>
             Crear usuario

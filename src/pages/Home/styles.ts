@@ -20,9 +20,12 @@ export const ContentHeader = styled.div`
   align-items: center;
   justify-content: space-between;
 
-  @media (max-width: 600px) {
-    h1 {
-      width: 60%;
+  @media (max-width: 550px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    button {
+      margin-top: 8px;
     }
   }
 `;
