@@ -1,16 +1,23 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
-export const Container = styled.button`
+interface IContainerProps {
+  $color: string;
+  $secondary: boolean;
+}
+
+export const Container = styled.button<IContainerProps>`
   display: flex;
   align-items: center;
   justify-content: center;
 
   width: 100%;
   height: 56px;
-  padding: 18px, 24px;
+
   border: 0;
   border-radius: 6px;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
+  background: ${props => props.$color};
+
   transition: background-color 0.2s;
 
   svg {
@@ -20,4 +27,21 @@ export const Container = styled.button`
   &:hover {
     opacity: 0.8;
   }
+
+  ${props =>
+    props.$secondary &&
+    css`
+      width: auto;
+      height: auto;
+      padding: 4px 8px;
+
+      border: 1px solid ${({ theme }) => theme.colors.secondary};
+      color: ${({ theme }) => theme.colors.secondary};
+      background: transparent;
+      font-weight: 500;
+
+      &:hover {
+        border-color: ${({ theme }) => theme.colors.primary};
+      }
+    `}
 `;
