@@ -1,18 +1,14 @@
 import React from 'react';
 
+import { useAuth } from '../../hooks/auth';
+import logoImg from '../../assets/logo.svg';
 import UserImg from '../UserImg';
 
 import { Container, Content, Logo, User, UserData } from './styles';
 import theme from '../../styles/theme';
 
-import logoImg from '../../assets/logo.svg';
-
 const Header: React.FC = () => {
-  const user = {
-    displayName: 'John Doe',
-    email: 'johndoe@teste.com',
-    photoURL: undefined,
-  };
+  const { user } = useAuth();
 
   return (
     <Container>

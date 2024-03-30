@@ -5,7 +5,7 @@ import { Container } from './styles';
 import theme from '../../styles/theme';
 
 interface IUserImgProps {
-  avatarUrl: string | undefined;
+  avatarUrl: string | null;
   size: number;
   sizeMobile?: number;
   color?: string;

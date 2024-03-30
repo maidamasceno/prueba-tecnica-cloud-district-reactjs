@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
+import React, { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaFacebook, FaXTwitter, FaGoogle } from 'react-icons/fa6';
-import {
-  FacebookAuthProvider,
-  GoogleAuthProvider,
-  signInWithPopup,
-  TwitterAuthProvider,
-  type User,
-} from 'firebase/auth';
 
-import { auth } from '../../services/firebase';
+import { useAuth } from '../../hooks/auth';
+import {
+  type IFirebaseProviderProps,
+  firebaseProvider,
+} from '../../common/constants/firebaseProvider';
+
 import Title from '../../components/Title';
 import Button from '../../components/Button';
 
@@ -19,21 +17,16 @@ import theme from '../../styles/theme';
 import logoImg from '../../assets/logo.svg';
 
 const SignIn: React.FC = () => {
-  const [user, setUser] = useState<User>({} as User);
+  const { signIn } = useAuth();
   const navigate = useNavigate();
 
-  const handleProviderSignIn = (
-    provider: FacebookAuthProvider | TwitterAuthProvider | GoogleAuthProvider,
-  ): void => {
-    signInWithPopup(auth, provider)
-      .then(result => {
-        setUser(result.user);
-        navigate('/');
-      })
-      .catch(error => {
-        console.log(error);
-      });
-  };
+  const handleSignIn = useCallback(
+    async (provider: IFirebaseProviderProps) => {
+      await signIn(provider);
+      navigate('/home');
+    },
+    [navigate, signIn],
+  );
 
   return (
     <Container>
@@ -49,7 +42,7 @@ const SignIn: React.FC = () => {
             sizeIcon={24}
             color={theme.colors.facebook}
             onClick={() => {
-              handleProviderSignIn(new FacebookAuthProvider());
+              handleSignIn(firebaseProvider.facebook);
             }}
           >
             Facebook con error
@@ -59,7 +52,7 @@ const SignIn: React.FC = () => {
             sizeIcon={24}
             color={theme.colors.twitter}
             onClick={() => {
-              handleProviderSignIn(new TwitterAuthProvider());
+              handleSignIn(firebaseProvider.twitter);
             }}
           >
             Twitter
@@ -69,7 +62,7 @@ const SignIn: React.FC = () => {
             sizeIcon={24}
             color={theme.colors.google}
             onClick={() => {
-              handleProviderSignIn(new GoogleAuthProvider());
+              handleSignIn(firebaseProvider.google);
             }}
           >
             Google

@@ -22,7 +22,7 @@ const User: React.FC = () => {
   const [openEditUserModal, setOpenEditUserModal] = useState(false);
 
   const handleGoBack = useCallback(() => {
-    navigate('/');
+    navigate('/home');
   }, [navigate]);
 
   const handleOpenEditUserModal = useCallback(() => {
