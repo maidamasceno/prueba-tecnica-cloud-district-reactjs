@@ -1,15 +1,5 @@
 import styled from 'styled-components';
 
-export const Container = styled.div`
-  height: 100vh;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  margin-top: 140px;
-`;
-
 export const Content = styled.div`
   width: 60%;
 
@@ -25,11 +15,15 @@ export const Content = styled.div`
   }
 `;
 
-export const Title = styled.h1`
-  font-size: 24px;
+export const TitleContent = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-  span {
-    text-decoration: underline #affc41;
+  @media (max-width: 600px) {
+    h1 {
+      width: 60%;
+    }
   }
 `;
 
@@ -38,6 +32,6 @@ export const UserList = styled.ul`
   list-style: none;
 
   li + li {
-    margin-top: 18px;
+    margin-top: 14px;
   }
 `;
