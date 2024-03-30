@@ -1,24 +1,34 @@
-import React from 'react';
+import React, { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { Container, Content, UserImg, UserData } from './styles';
+import UserImg from '../UserImg';
 
-interface IUserProps {
-  avatar: string;
-  name: string;
-  email: string;
+import { type IUserProps } from '../../common/interfaces/user';
+
+import { Container, UserContent, UserData } from './styles';
+
+interface IUserCardProps {
+  user: IUserProps;
 }
 
-const UserCard: React.FC<IUserProps> = ({ avatar, name, email }) => {
+const UserCard: React.FC<IUserCardProps> = ({ user }) => {
+  const { id, avatar, first_name, last_name, email } = user;
+  const navigate = useNavigate();
+
+  const handleViewUser = useCallback(() => {
+    navigate(`/user/${id}`);
+  }, [id, navigate]);
+
   return (
-    <Container>
-      <Content>
-        <UserImg src={avatar} alt="avatar" />
+    <Container onClick={handleViewUser}>
+      <UserContent>
+        <UserImg avatarUrl={avatar} size={60} />
 
         <UserData>
-          <span>{name}</span>
-          <span>{email}</span>
+          <strong>{`${first_name} ${last_name}`}</strong>
+          <small>{email}</small>
         </UserData>
-      </Content>
+      </UserContent>
     </Container>
   );
 };
