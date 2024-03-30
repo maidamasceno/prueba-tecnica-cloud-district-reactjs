@@ -12,7 +12,7 @@ import UserCard from '../../components/UserCard';
 import Pagination from '../../components/Pagination';
 import UserFormModal, { type IFormData } from '../../components/UserFormModal';
 
-import { Content, TitleContent, UserList } from './styles';
+import { Content, ContentHeader, UserList } from './styles';
 
 const Home: React.FC = () => {
   const recordsPerPage = 5;
@@ -56,13 +56,13 @@ const Home: React.FC = () => {
   return (
     <ContainerPage>
       <Content>
-        <TitleContent>
+        <ContentHeader>
           <Title title="Listado de usuarios Reqres" />
 
           <Button icon={FaPlus} onClick={handleOpenCreateUserModal} secondary>
             Crear usuario
           </Button>
-        </TitleContent>
+        </ContentHeader>
 
         <UserList>
           {users.map(user => (

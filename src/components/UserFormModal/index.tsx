@@ -14,7 +14,7 @@ import { validateUrl } from '../../utils/validateUrl';
 import {
   Container,
   Content,
-  TitleContent,
+  ContentHeader,
   Form,
   UserContent,
   UserData,
@@ -73,11 +73,11 @@ const UserFormModal: React.FC<IUserCreateModalProps> = ({
   return (
     <Container>
       <Content>
-        <TitleContent>
+        <ContentHeader>
           <Title title={title} />
 
           <IconButton icon={FaX} onClick={handleOpenModal} />
-        </TitleContent>
+        </ContentHeader>
 
         <UserContent>
           <UserImg avatarUrl={avatarUrl} size={160} />
