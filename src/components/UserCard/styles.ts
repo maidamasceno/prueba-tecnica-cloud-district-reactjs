@@ -2,6 +2,9 @@ import styled from 'styled-components';
 
 export const Container = styled.button`
   width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
 
   background: transparent;
   border: 1px solid ${({ theme }) => theme.colors.secondary};
@@ -13,12 +16,6 @@ export const Container = styled.button`
     border-radius: 8px;
     cursor: pointer;
   }
-`;
-
-export const UserContent = styled.div`
-  display: flex;
-  align-items: center;
-  padding: 8px 14px;
 `;
 
 export const UserData = styled.div`

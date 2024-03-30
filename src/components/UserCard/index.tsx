@@ -5,7 +5,7 @@ import UserImg from '../UserImg';
 
 import { type IUserProps } from '../../common/interfaces/user';
 
-import { Container, UserContent, UserData } from './styles';
+import { Container, UserData } from './styles';
 
 interface IUserCardProps {
   user: IUserProps;
@@ -21,14 +21,12 @@ const UserCard: React.FC<IUserCardProps> = ({ user }) => {
 
   return (
     <Container onClick={handleViewUser}>
-      <UserContent>
-        <UserImg avatarUrl={avatar} size={60} />
+      <UserImg avatarUrl={avatar} size={60} />
 
-        <UserData>
-          <strong>{`${first_name} ${last_name}`}</strong>
-          <small>{email}</small>
-        </UserData>
-      </UserContent>
+      <UserData>
+        <strong>{`${first_name} ${last_name}`}</strong>
+        <small>{email}</small>
+      </UserData>
     </Container>
   );
 };
