@@ -1,13 +1,11 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: 100%;
-  height: 100%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
 
   display: flex;
   justify-content: center;
@@ -17,21 +15,15 @@ export const Container = styled.div`
 `;
 
 export const Content = styled.div`
-  width: 400px;
-  height: 700px;
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 48px;
+  width: 60%;
+  min-height: auto;
+  padding: 24px 32px;
 
   background: ${({ theme }) => theme.colors.white};
   border-radius: 8px;
 
   @media (max-width: 550px) {
-    width: 350px;
-    padding: 0 36px;
+    width: 84%;
   }
 `;
 

@@ -71,8 +71,12 @@ const UserFormModal: React.FC<IUserCreateModalProps> = ({
   );
 
   return (
-    <Container>
-      <Content>
+    <Container onClick={handleOpenModal}>
+      <Content
+        onClick={event => {
+          event.stopPropagation();
+        }}
+      >
         <ContentHeader>
           <Title title={title} />
 
