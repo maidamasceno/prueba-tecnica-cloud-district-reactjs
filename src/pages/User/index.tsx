@@ -6,7 +6,7 @@ import { FaAngleLeft, FaPen } from 'react-icons/fa6';
 import { useAppDispatch, useAppSelector } from '../../store';
 import { loadReqresById, editReqres } from '../../store/slices/reqres';
 
-import ContainerPage from '../../components/ContainerPage/index';
+import ContainerPageHeader from '../../components/ContainerPageHeader/index';
 import Title from '../../components/Title';
 import Button from '../../components/Button';
 import UserImg from '../../components/UserImg';
@@ -47,7 +47,7 @@ const User: React.FC = () => {
   }, [dispatch, id]);
 
   return (
-    <ContainerPage>
+    <ContainerPageHeader>
       <Content>
         <Actions>
           <Button icon={FaAngleLeft} onClick={handleGoBack} secondary>
@@ -87,7 +87,7 @@ const User: React.FC = () => {
           />
         )}
       </Content>
-    </ContainerPage>
+    </ContainerPageHeader>
   );
 };
 

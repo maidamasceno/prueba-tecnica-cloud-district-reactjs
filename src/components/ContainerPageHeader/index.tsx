@@ -4,9 +4,10 @@ import Header from '../Header';
 
 import { Container } from './styles';
 
-interface IContainerPageProps extends HTMLAttributes<HTMLHeadingElement> {}
+interface IContainerPageHeaderProps
+  extends HTMLAttributes<HTMLHeadingElement> {}
 
-const ContainerPage: React.FC<IContainerPageProps> = ({
+const ContainerPageHeader: React.FC<IContainerPageHeaderProps> = ({
   children,
   ...rest
 }) => (
@@ -16,4 +17,4 @@ const ContainerPage: React.FC<IContainerPageProps> = ({
   </Container>
 );
 
-export default ContainerPage;
+export default ContainerPageHeader;

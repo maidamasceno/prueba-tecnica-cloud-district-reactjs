@@ -5,7 +5,7 @@ import { FaPlus } from 'react-icons/fa6';
 import { useAppDispatch, useAppSelector } from '../../store';
 import { loadReqres, addReqres, changePage } from '../../store/slices/reqres';
 
-import ContainerPage from '../../components/ContainerPage/index';
+import ContainerPageHeader from '../../components/ContainerPageHeader/index';
 import Title from '../../components/Title';
 import Button from '../../components/Button';
 import UserCard from '../../components/UserCard';
@@ -40,7 +40,7 @@ const Home: React.FC = () => {
   }, [currentPage, dispatch]);
 
   return (
-    <ContainerPage>
+    <ContainerPageHeader>
       <Content>
         <ContentHeader>
           <Title title="Usuarios Reqres" />
@@ -78,7 +78,7 @@ const Home: React.FC = () => {
           />
         )}
       </Content>
-    </ContainerPage>
+    </ContainerPageHeader>
   );
 };
 

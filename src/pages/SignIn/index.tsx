@@ -8,10 +8,11 @@ import {
   firebaseProvider,
 } from '../../common/constants/firebaseProvider';
 
+import ContainerPageBasic from '../../components/ContainerPageBasic';
 import Title from '../../components/Title';
 import Button from '../../components/Button';
 
-import { Container, Content, ContentHeader, ContentButtons } from './styles';
+import { ContentHeader, ContentButtons } from './styles';
 import theme from '../../styles/theme';
 
 import logoImg from '../../assets/logo.svg';
@@ -29,47 +30,45 @@ const SignIn: React.FC = () => {
   );
 
   return (
-    <Container>
-      <Content>
-        <ContentHeader>
-          <img src={logoImg} alt="Cloud District" width={120} />
-          <Title title="SignIn" color={theme.colors.white} />
-        </ContentHeader>
+    <ContainerPageBasic>
+      <ContentHeader>
+        <img src={logoImg} alt="Cloud District" width={120} />
+        <Title title="SignIn" color={theme.colors.white} />
+      </ContentHeader>
 
-        <ContentButtons>
-          <Button
-            icon={FaFacebook}
-            sizeIcon={24}
-            color={theme.colors.facebook}
-            onClick={() => {
-              handleSignIn(firebaseProvider.facebook);
-            }}
-          >
-            Facebook con error
-          </Button>
-          <Button
-            icon={FaXTwitter}
-            sizeIcon={24}
-            color={theme.colors.twitter}
-            onClick={() => {
-              handleSignIn(firebaseProvider.twitter);
-            }}
-          >
-            Twitter
-          </Button>
-          <Button
-            icon={FaGoogle}
-            sizeIcon={24}
-            color={theme.colors.google}
-            onClick={() => {
-              handleSignIn(firebaseProvider.google);
-            }}
-          >
-            Google
-          </Button>
-        </ContentButtons>
-      </Content>
-    </Container>
+      <ContentButtons>
+        <Button
+          icon={FaFacebook}
+          sizeIcon={24}
+          color={theme.colors.facebook}
+          onClick={() => {
+            handleSignIn(firebaseProvider.facebook);
+          }}
+        >
+          Facebook con error
+        </Button>
+        <Button
+          icon={FaXTwitter}
+          sizeIcon={24}
+          color={theme.colors.twitter}
+          onClick={() => {
+            handleSignIn(firebaseProvider.twitter);
+          }}
+        >
+          Twitter
+        </Button>
+        <Button
+          icon={FaGoogle}
+          sizeIcon={24}
+          color={theme.colors.google}
+          onClick={() => {
+            handleSignIn(firebaseProvider.google);
+          }}
+        >
+          Google
+        </Button>
+      </ContentButtons>
+    </ContainerPageBasic>
   );
 };
 
