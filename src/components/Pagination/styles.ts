@@ -14,7 +14,7 @@ export const Container = styled.div`
   justify-content: center;
 
   width: 100%;
-  margin-bottom: 48px;
+  margin: 20px 0 40px 0;
 `;
 
 export const Content = styled.ul`
@@ -27,20 +27,8 @@ export const Content = styled.ul`
   list-style: none;
   transition: background-color 0.2s;
 
-  li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  li + li {
+  button + button {
     margin-left: 8px;
-  }
-
-  :hover {
-    cursor: pointer;
-    background: #14072b;
-    color: #fff;
   }
 
   @media (max-width: 850px) {
@@ -52,19 +40,16 @@ export const Content = styled.ul`
   }
 `;
 
-export const PrevAndNextPage = styled.li<IPageNumberListProps>`
+const PageItem = styled.button<IPageNumberListProps>`
   width: 40px;
   height: 40px;
 
-  border: 1px solid #14072b;
-  border-radius: 4px;
-`;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-export const PageItem = styled.li<IPageNumberListProps>`
-  width: 40px;
-  height: 40px;
-
-  border: 1px solid #14072b;
+  background: transparent;
+  border: 1px solid ${({ theme }) => theme.colors.secondary};
   border-radius: 4px;
 
   transition: background-color 0.2s;
@@ -72,7 +57,26 @@ export const PageItem = styled.li<IPageNumberListProps>`
   ${props =>
     props.$pageActive &&
     css`
-      background: #affc41;
+      background: ${({ theme }) => theme.colors.primary};
+      border-color: ${({ theme }) => theme.colors.primary};
       font-weight: 500;
     `}
+
+  &:hover {
+    cursor: pointer;
+    background: ${({ theme }) => theme.colors.secondary};
+    border-color: ${({ theme }) => theme.colors.secondary};
+    color: ${({ theme }) => theme.colors.white};
+  }
+
+  &:disabled {
+    background: transparent;
+    border-color: ${({ theme }) => theme.colors.overlay};
+    color: ${({ theme }) => theme.colors.overlay};
+    cursor: default;
+  }
 `;
+
+export const PrevPage = styled(PageItem)``;
+export const NextPage = styled(PageItem)``;
+export const PageNumber = styled(PageItem)``;
