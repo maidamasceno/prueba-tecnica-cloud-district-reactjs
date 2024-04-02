@@ -44,9 +44,6 @@ const Profile: React.FC = () => {
 
             <strong>Email:</strong>
             <span>{user.email}</span>
-
-            <strong>Teléfono:</strong>
-            <span>{user.phoneNumber}</span>
           </UserData>
         </UserContent>
       </Content>
