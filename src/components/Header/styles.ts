@@ -42,6 +42,13 @@ export const Logo = styled.div`
 export const User = styled.div`
   display: flex;
   align-items: center;
+
+  img {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: end !important;
+  }
 `;
 
 export const UserData = styled.div`
@@ -53,6 +60,11 @@ export const UserData = styled.div`
   color: ${({ theme }) => theme.colors.white};
 
   @media (max-width: 550px) {
-    margin-right: 12px;
+    margin-right: 8px;
+    font-size: 14px;
+
+    small {
+      font-size: 12px;
+    }
   }
 `;

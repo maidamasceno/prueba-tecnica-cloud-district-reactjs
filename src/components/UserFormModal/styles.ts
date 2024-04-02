@@ -15,7 +15,7 @@ export const Container = styled.div`
 `;
 
 export const Content = styled.div`
-  width: 60%;
+  width: 400px;
   min-height: auto;
   padding: 24px 32px;
 

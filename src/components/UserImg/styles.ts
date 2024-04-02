@@ -9,6 +9,7 @@ interface IContainerProps {
 export const Container = styled.div<IContainerProps>`
   display: flex;
   align-items: center;
+  justify-content: center;
 
   width: ${props => `${props.$size}px`};
   height: ${props => `${props.$size}px`};
@@ -30,5 +31,10 @@ export const Container = styled.div<IContainerProps>`
       width: ${props => props.$sizeMobile && `${props.$sizeMobile}px`};
       height: ${props => props.$sizeMobile && `${props.$sizeMobile}px`};
     }
+  }
+
+  @media (max-width: 550px) {
+    width: ${props => props.$sizeMobile && `${props.$sizeMobile}px`};
+    height: ${props => props.$sizeMobile && `${props.$sizeMobile}px`};
   }
 `;
