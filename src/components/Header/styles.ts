@@ -42,13 +42,6 @@ export const Logo = styled.div`
 export const User = styled.div`
   display: flex;
   align-items: center;
-
-  img {
-    background-color: black;
-    display: flex;
-    align-items: center;
-    justify-content: end !important;
-  }
 `;
 
 export const UserData = styled.div`
