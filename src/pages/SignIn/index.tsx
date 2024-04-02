@@ -45,7 +45,7 @@ const SignIn: React.FC = () => {
             handleSignIn(firebaseProvider.facebook);
           }}
         >
-          Facebook con error
+          Facebook
         </Button>
         <Button
           icon={FaXTwitter}
