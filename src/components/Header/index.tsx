@@ -1,14 +1,44 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { FaChevronDown, FaUser, FaPowerOff } from 'react-icons/fa6';
 
 import { useAuth } from '../../hooks/auth';
-import logoImg from '../../assets/logo.svg';
-import UserImg from '../UserImg';
 
-import { Container, Content, Logo, User, UserData } from './styles';
+import UserImg from '../UserImg';
+import Button from '../Button';
+
+import logoImg from '../../assets/logo.svg';
+
+import {
+  Container,
+  Content,
+  Logo,
+  UserContent,
+  UserButton,
+  UserData,
+  UserMenu,
+  UserMenuDecoration,
+  MenuContent,
+} from './styles';
 import theme from '../../styles/theme';
 
 const Header: React.FC = () => {
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const [openModalSignOut, setOpenModalSignOut] = useState(false);
+
+  const handleOpenModalSignOut = useCallback(() => {
+    setOpenModalSignOut(!openModalSignOut);
+  }, [openModalSignOut]);
+
+  const handleNavigateToProfile = useCallback(() => {
+    navigate('/profile');
+  }, [navigate]);
+
+  const handleNavigateToLogin = useCallback(() => {
+    signOut();
+  }, [signOut]);
 
   return (
     <Container>
@@ -17,19 +47,51 @@ const Header: React.FC = () => {
           <img src={logoImg} alt="Cloud District" width={120} />
         </Logo>
 
-        <User>
-          <UserData>
-            <strong>{user.displayName}</strong>
-            <small>{user.email}</small>
-          </UserData>
+        <UserContent>
+          <UserButton onClick={handleOpenModalSignOut}>
+            <UserData>
+              Hola,
+              <strong>{user.displayName}</strong>
+            </UserData>
 
-          <UserImg
-            avatarUrl={user.photoURL}
-            size={60}
-            sizeMobile={48}
-            color={theme.colors.white}
-          />
-        </User>
+            <UserImg
+              avatarUrl={user.photoURL}
+              size={60}
+              sizeMobile={48}
+              color={theme.colors.white}
+            />
+
+            <FaChevronDown
+              color={theme.colors.white}
+              style={{ marginLeft: '8px' }}
+            />
+          </UserButton>
+
+          {openModalSignOut && (
+            <UserMenu>
+              <UserMenuDecoration />
+
+              <MenuContent>
+                <Button
+                  icon={FaUser}
+                  color={theme.colors.white}
+                  textColor={theme.colors.secondary}
+                  onClick={handleNavigateToProfile}
+                >
+                  Perfil
+                </Button>
+                <Button
+                  icon={FaPowerOff}
+                  color={theme.colors.white}
+                  textColor={theme.colors.secondary}
+                  onClick={handleNavigateToLogin}
+                >
+                  Salir
+                </Button>
+              </MenuContent>
+            </UserMenu>
+          )}
+        </UserContent>
       </Content>
     </Container>
   );
