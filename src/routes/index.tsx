@@ -9,6 +9,7 @@ import RoutesPrivate from './RoutesPrivate';
 import SignIn from '../pages/SignIn';
 
 import Home from '../pages/Home';
+import Profile from '../pages/Profile';
 import User from '../pages/User';
 
 import NotFound from '../pages/NotFound';
@@ -24,6 +25,7 @@ const AppRoutes: React.FC = () => {
 
       <Route element={<RoutesPrivate isSignin={!!user} />}>
         <Route path="/home" element={<Home />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/user/:id" element={<User />} />
       </Route>
 
