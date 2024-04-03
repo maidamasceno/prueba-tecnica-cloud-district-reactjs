@@ -6,7 +6,7 @@ describe('validateUrl function', () => {
 
     const result = await validateUrl(url);
 
-    expect(result).toBe(true);
+    expect(result).toEqual(true);
   });
 
   it('should not be able validate a url', async () => {
@@ -14,12 +14,12 @@ describe('validateUrl function', () => {
 
     const result = await validateUrl(url);
 
-    expect(result).toBe(false);
+    expect(result).toEqual(false);
   });
 
   it('should not be possible to validate a URL by catch error', async () => {
     const result = await validateUrl('');
 
-    expect(result).toBe(false);
+    expect(result).toEqual(false);
   });
 });

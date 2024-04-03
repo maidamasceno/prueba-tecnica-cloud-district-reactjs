@@ -15,7 +15,7 @@ import UserFormModal, { type IFormData } from '../../components/UserFormModal';
 import { Content, Actions, UserContent, UserData } from './styles';
 
 const User: React.FC = () => {
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
   const navigate = useNavigate();
 
   const dispatch = useAppDispatch();
@@ -34,7 +34,7 @@ const User: React.FC = () => {
 
   const handleEditUser: SubmitHandler<IFormData> = useCallback(
     async (data: IFormData) => {
-      dispatch(editReqres({ id: Number(id), ...data }));
+      dispatch(editReqres({ id, ...data }));
       handleOpenEditUserModal();
     },
     [dispatch, handleOpenEditUserModal, id],
@@ -42,7 +42,7 @@ const User: React.FC = () => {
 
   useEffect(() => {
     if (id) {
-      dispatch(loadReqresById(Number(id)));
+      dispatch(loadReqresById(id));
     }
   }, [dispatch, id]);
 

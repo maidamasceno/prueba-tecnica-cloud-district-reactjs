@@ -45,7 +45,7 @@ export const loadReqres = createAsyncThunk(
 
 export const loadReqresById = createAsyncThunk(
   'reqres/load/:id',
-  async (id: number) => {
+  async (id: string) => {
     const response = await api.get(`users/${id}`);
 
     return response.data;
@@ -101,7 +101,7 @@ const reqresSlice = createSlice({
     builder.addCase(addReqres.fulfilled, (state, action) => {
       state.users = [
         ...state.users,
-        { id: Number(action.payload.id), ...action.payload.user },
+        { id: action.payload.id, ...action.payload.user },
       ];
     });
 

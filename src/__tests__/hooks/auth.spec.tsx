@@ -1,9 +1,8 @@
 import { renderHook, act } from '@testing-library/react-hooks';
+import { signInWithPopup } from 'firebase/auth';
 
 import { firebaseProvider } from '../../common/constants/firebaseProvider';
 import { useAuth, AuthProvider } from '../../hooks/auth';
-
-import { signInWithPopup } from 'firebase/auth';
 
 jest.mock('firebase/auth', () => {
   return {
