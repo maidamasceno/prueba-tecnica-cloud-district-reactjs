@@ -51,10 +51,10 @@ const Home: React.FC = () => {
         </ContentHeader>
 
         {isLoading ? (
-          <span>Cargando...</span>
+          <span data-testid="span-loading">Cargando...</span>
         ) : (
           <>
-            <UserList>
+            <UserList data-testid="user-list">
               {users.map(user => (
                 <li key={user.id}>
                   <UserCard user={user} />
