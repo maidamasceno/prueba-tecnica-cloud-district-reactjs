@@ -66,7 +66,7 @@ export const editReqres = createAsyncThunk(
   async (data: IUserProps) => {
     const { id, ...user } = data;
 
-    const response = await api.put(`/users/${id}`, { user });
+    const response = await api.patch(`/users/${id}`, { user });
 
     return response.data;
   },
