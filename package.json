@@ -36,7 +36,8 @@
       "src/pages/**/*.tsx",
       "src/components/**/*.tsx",
       "src/hooks/*.tsx",
-      "src/utils/*.ts"
+      "src/utils/*.ts",
+      "src/store/slices/*.ts"
     ]
   },
   "browserslist": {

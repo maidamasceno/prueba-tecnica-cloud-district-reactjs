@@ -15,16 +15,17 @@ jest.mock('firebase/auth', () => {
   };
 });
 
+const apiResponse = {
+  user: {
+    id: 'user-id',
+    displayName: 'John Doe',
+    email: 'johndoe@example.com',
+    photoURL: 'johndoe.png',
+  },
+};
+
 describe('Auth hook', () => {
   it('should be able to sign in with facebook', async () => {
-    const apiResponse = {
-      user: {
-        id: 'user-id',
-        displayName: 'John Doe',
-        email: 'johndoe@example.com',
-      },
-    };
-
     (signInWithPopup as jest.Mock).mockResolvedValue(apiResponse);
 
     const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
@@ -45,14 +46,6 @@ describe('Auth hook', () => {
   });
 
   it('should be able to sign in with twitter', async () => {
-    const apiResponse = {
-      user: {
-        id: 'user-id',
-        displayName: 'John Doe',
-        email: 'johndoe@example.com',
-      },
-    };
-
     (signInWithPopup as jest.Mock).mockResolvedValue(apiResponse);
 
     const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
@@ -73,14 +66,6 @@ describe('Auth hook', () => {
   });
 
   it('should be able to sign in with google', async () => {
-    const apiResponse = {
-      user: {
-        id: 'user-id',
-        displayName: 'John Doe',
-        email: 'johndoe@example.com',
-      },
-    };
-
     (signInWithPopup as jest.Mock).mockResolvedValue(apiResponse);
 
     const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
@@ -104,11 +89,7 @@ describe('Auth hook', () => {
     jest.spyOn(Storage.prototype, 'getItem').mockImplementation(key => {
       switch (key) {
         case '@CloudDistrict:user':
-          return JSON.stringify({
-            id: 'user-id',
-            displayName: 'John Doe',
-            email: 'johndoe@example.com',
-          });
+          return JSON.stringify(apiResponse.user);
         default:
           return null;
       }
@@ -125,11 +106,7 @@ describe('Auth hook', () => {
     jest.spyOn(Storage.prototype, 'getItem').mockImplementation(key => {
       switch (key) {
         case '@CloudDistrict:user':
-          return JSON.stringify({
-            id: 'user-id',
-            displayName: 'John Doe',
-            email: 'johndoe@example.com',
-          });
+          return JSON.stringify(apiResponse.user);
         default:
           return null;
       }
