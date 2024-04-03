@@ -84,7 +84,7 @@ const UserFormModal: React.FC<IUserCreateModalProps> = ({
         </ContentHeader>
 
         <UserContent>
-          <UserImg avatarUrl={avatarUrl} size={160} />
+          <UserImg avatarUrl={avatarUrl} alt="Imagen del usuario" size={160} />
 
           <Form onSubmit={handleSubmit(handleSubmitForm)}>
             <UserData>

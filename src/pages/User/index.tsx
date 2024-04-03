@@ -63,18 +63,23 @@ const User: React.FC = () => {
 
         <UserContent>
           <div>
-            <UserImg avatarUrl={user.avatar} size={260} borderRadiusNone />
+            <UserImg
+              avatarUrl={user.avatar}
+              alt="Imagen del usuario"
+              size={260}
+              borderRadiusNone
+            />
           </div>
 
           <UserData>
             <strong>Nombre:</strong>
-            <span>{user.first_name}</span>
+            <span data-testid="span-first-name">{user.first_name}</span>
 
             <strong>Apellido:</strong>
-            <span>{user.last_name}</span>
+            <span data-testid="span-last-name">{user.last_name}</span>
 
             <strong>Email:</strong>
-            <span>{user.email}</span>
+            <span data-testid="span-email">{user.email}</span>
           </UserData>
         </UserContent>
 

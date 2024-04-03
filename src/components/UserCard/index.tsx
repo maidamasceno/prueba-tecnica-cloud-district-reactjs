@@ -21,7 +21,7 @@ const UserCard: React.FC<IUserCardProps> = ({ user }) => {
 
   return (
     <Container onClick={handleViewUser}>
-      <UserImg avatarUrl={avatar} size={60} />
+      <UserImg avatarUrl={avatar} alt="Imagen del usuario" size={60} />
 
       <UserData>
         <strong>{`${first_name} ${last_name}`}</strong>

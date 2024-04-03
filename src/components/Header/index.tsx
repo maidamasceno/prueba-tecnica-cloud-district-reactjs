@@ -59,6 +59,7 @@ const Header: React.FC = () => {
               size={60}
               sizeMobile={48}
               color={theme.colors.white}
+              alt="Imagen del profile"
             />
 
             <FaChevronDown

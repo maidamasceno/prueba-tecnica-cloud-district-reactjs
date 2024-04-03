@@ -6,6 +6,7 @@ import theme from '../../styles/theme';
 
 interface IUserImgProps {
   avatarUrl: string | null;
+  alt: string;
   size: number;
   sizeMobile?: number;
   color?: string;
@@ -14,6 +15,7 @@ interface IUserImgProps {
 
 const UserImg: React.FC<IUserImgProps> = ({
   avatarUrl,
+  alt,
   size,
   sizeMobile,
   color,
@@ -25,7 +27,7 @@ const UserImg: React.FC<IUserImgProps> = ({
     $borderRadiusNone={borderRadiusNone}
   >
     {avatarUrl ? (
-      <img src={avatarUrl} alt="Imagen del usuario" />
+      <img src={avatarUrl} alt={alt} />
     ) : (
       <FaCircleUser color={color ?? theme.colors.overlay} />
     )}

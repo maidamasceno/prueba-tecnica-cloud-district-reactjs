@@ -32,18 +32,27 @@ const Profile: React.FC = () => {
 
         <UserContent>
           <div>
-            <UserImg avatarUrl={user.photoURL} size={260} borderRadiusNone />
+            <UserImg
+              avatarUrl={user.photoURL}
+              alt="Imagen del usuario"
+              size={260}
+              borderRadiusNone
+            />
           </div>
 
           <UserData>
             <strong>Nombre:</strong>
-            <span>{user.displayName?.split(' ')[0]}</span>
+            <span data-testid="span-first-name">
+              {user.displayName?.split(' ')[0]}
+            </span>
 
             <strong>Apellido:</strong>
-            <span>{user.displayName?.split(' ')[1]}</span>
+            <span data-testid="span-last-name">
+              {user.displayName?.split(' ')[1]}
+            </span>
 
             <strong>Email:</strong>
-            <span>{user.email}</span>
+            <span data-testid="span-email">{user.email}</span>
           </UserData>
         </UserContent>
       </Content>
