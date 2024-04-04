@@ -45,7 +45,7 @@ export const loadReqres = createAsyncThunk(
 
 export const loadReqresById = createAsyncThunk(
   'reqres/load/:id',
-  async (id: string) => {
+  async (id: number) => {
     const response = await api.get(`users/${id}`);
 
     return response.data;
@@ -56,8 +56,16 @@ export const addReqres = createAsyncThunk(
   'reqres/add',
   async (data: IFormData) => {
     const response = await api.post('/users', { user: data });
+    const { total_pages } = (
+      await api.get('users', {
+        params: {
+          page: 1,
+          per_page: initialState.recordsPerPage,
+        },
+      })
+    ).data;
 
-    return response.data;
+    return { ...response.data, total_pages };
   },
 );
 
@@ -94,15 +102,25 @@ const reqresSlice = createSlice({
       state.isLoading = false;
     });
 
+    builder.addCase(loadReqresById.rejected, state => {
+      state.userSelect = {} as IUserProps;
+    });
+
     builder.addCase(loadReqresById.fulfilled, (state, action) => {
       state.userSelect = action.payload.data;
     });
 
     builder.addCase(addReqres.fulfilled, (state, action) => {
-      state.users = [
-        ...state.users,
-        { id: action.payload.id, ...action.payload.user },
-      ];
+      if (state.users.length < state.recordsPerPage) {
+        state.users = [
+          ...state.users,
+          { id: action.payload.id, ...action.payload.user },
+        ];
+      }
+
+      if (action.payload.total_pages !== state.totalPages) {
+        state.totalPages = action.payload.total_pages;
+      }
     });
 
     builder.addCase(editReqres.fulfilled, (state, action) => {
