@@ -48,6 +48,10 @@ export const ContentHeader = styled.div`
 
 export const Form = styled.form`
   width: 100%;
+
+  button {
+    margin-top: 28px;
+  }
 `;
 
 export const UserContent = styled.div`

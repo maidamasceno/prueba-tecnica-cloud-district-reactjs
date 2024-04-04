@@ -15,7 +15,8 @@ import UserFormModal, { type IFormData } from '../../components/UserFormModal';
 import { Content, Actions, UserContent, UserData } from './styles';
 
 const User: React.FC = () => {
-  const { id } = useParams() as { id: string };
+  const id = Number(useParams().id);
+
   const navigate = useNavigate();
 
   const dispatch = useAppDispatch();

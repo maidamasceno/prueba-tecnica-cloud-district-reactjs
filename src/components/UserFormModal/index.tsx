@@ -110,7 +110,7 @@ const UserFormModal: React.FC<IUserCreateModalProps> = ({
               />
               <Input
                 label="Apellido:"
-                placeholder="Ultimo nombre"
+                placeholder="Último nombre"
                 error={formState.errors.last_name?.message}
                 {...registerWithInnerRef('last_name', {
                   required: 'Campo obligatorio.',
