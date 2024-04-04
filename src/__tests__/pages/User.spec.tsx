@@ -25,7 +25,7 @@ jest.mock('firebase/auth', () => {
 jest.mock('../../store', () => {
   return {
     useAppSelector: () => ({
-      id: '1',
+      id: 1,
       email: 'george.bluth@reqres.in',
       first_name: 'George',
       last_name: 'Bluth',
