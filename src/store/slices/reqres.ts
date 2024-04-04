@@ -19,8 +19,9 @@ export interface IReqresProps {
   isLoading: boolean;
 }
 
+const currentPageLocal = localStorage.getItem('@CloudDistrict:currentPage');
 const initialState: IReqresProps = {
-  currentPage: 1,
+  currentPage: currentPageLocal ? Number(currentPageLocal) : 1,
   recordsPerPage: 5,
   totalUsers: 0,
   totalPages: 0,
@@ -86,6 +87,10 @@ const reqresSlice = createSlice({
   reducers: {
     changePage: (state, action: PayloadAction<number>) => {
       state.currentPage = action.payload;
+      localStorage.setItem(
+        '@CloudDistrict:currentPage',
+        JSON.stringify(action.payload),
+      );
     },
   },
   extraReducers(builder) {

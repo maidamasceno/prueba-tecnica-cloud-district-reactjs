@@ -72,9 +72,16 @@ const payloadLoadReqres = {
 
 describe('reqres slice', () => {
   it('should be able change currentPage', () => {
-    const state = reducer(initialState, changePage(1));
+    const currentPage = 2;
 
-    expect(state.currentPage).toEqual(1);
+    const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
+    const state = reducer(initialState, changePage(currentPage));
+
+    expect(setItemSpy).toHaveBeenCalledWith(
+      '@CloudDistrict:currentPage',
+      JSON.stringify(currentPage),
+    );
+    expect(state.currentPage).toEqual(currentPage);
   });
 
   it('should be able set isLoading true when loadReqres is pending', () => {
