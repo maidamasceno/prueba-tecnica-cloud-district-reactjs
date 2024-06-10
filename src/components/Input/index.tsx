@@ -5,7 +5,7 @@ import React, {
   type LegacyRef,
 } from 'react';
 
-import { Container, Title, ContentInput, Error } from './style';
+import { Container, Title, ContentInput, Error } from './styles';
 
 interface IInputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
