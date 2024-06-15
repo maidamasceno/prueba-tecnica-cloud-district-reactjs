@@ -4,7 +4,7 @@
 
 
 <p align="center">
-    <img alt="Cloud District" title="#challenge-charlie" src=".github/cloud-district.png" width="75%" />
+    <img alt="Cloud District" title="#cloud-district" src=".github/cloud-district.png" width="75%" />
 </p>
 
 <p align="center">
